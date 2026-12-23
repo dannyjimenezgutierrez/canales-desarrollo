@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: compass_canales_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+      - /var/www/html/vendor
+      - ./storage:/var/www/html/storage
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+    network_mode: "bridge"
+    # extra_hosts:
+    #   # Mapeo de hosts para bases de datos remotas (opcional, si hay problemas de DNS)
+    #   - "mysql-server:${DB_HOST:-10.11.10.159}"
+    #   - "oracle-server:${DB_ORACLE:-10.11.10.150}"

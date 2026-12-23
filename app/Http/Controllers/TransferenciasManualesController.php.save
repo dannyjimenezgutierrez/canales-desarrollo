@@ -1,0 +1,409 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Extentions\Utils;
+use App\Mail\Tranfer_ejecutada;
+use App\Mail\Tranfer_rechazada;
+use App\Mail\TransfersInternal;
+use App\Mail\transferUpload;
+use App\Models\adm_carteras;
+use App\Models\aud_logs;
+use App\Models\aud_transf;
+use App\Models\bloqueo_cuenta;
+use App\Models\Clientesacceso;
+use App\Models\corresponsal_log;
+use App\Models\Cuentas;
+use App\Models\exception_logs;
+use App\Models\Persona;
+use App\Models\PersonaDirecciones;
+use App\Models\tbl_benef_transf;
+use App\Models\tbl_cb_telefonos;
+use App\Models\tbl_cus_cuentas;
+use App\Models\tbl_itt_pais;
+use App\Models\tbl_sol_transf;
+use App\Models\users_files;
+use App\User;
+use App\users_transfers_status;
+use Codedge\Fpdf\Fpdf\Fpdf;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use phpseclib\Net\SFTP;
+use Pusher\Pusher;
+use Yajra\DataTables\DataTables;
+use function Luepow\array_as_table;
+use function Luepow\set_excel;
+
+class TransferenciasManualesController extends Controller
+{
+    /**
+     * alter table cmu_sol_transf add tran_icustodio int null after sis_error;
+     *
+     * @var string
+     */
+
+    public $title;
+    public $description;
+    public $privileges = [];
+
+    function __construct()
+    {
+        $this->title = 'Transferencias';
+        $this->description = 'Listado de transferencias del banco';
+
+        $this->privileges['status'] = false;
+        $this->privileges['autorizar'] = false;
+        $this->privileges['rechazar'] = false;
+        $this->privileges['compliance'] = false;
+        $this->privileges['modificar'] = false;
+        $this->privileges['borrar'] = false;
+        $this->privileges['ver'] = true;
+        $this->privileges['ver_txt'] = true;
+        $this->privileges['historico'] = true;
+        $this->privileges['soportes'] = false;
+        $this->privileges['corresponsal'] = true;
+        $this->privileges['ver historico'] = true;
+        $this->privileges['wire_request'] = true;
+    }
+
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        try {
+            $title = $this->title;
+            $description = $this->description;
+            $privileges = $this->privileges;
+
+            $user = Auth::user();
+
+            $resumen = [];
+            $fecha = Carbon::now()->format('Y-m-d') . " 00:00";
+            $data = tbl_sol_transf::where('tran_fch_sol', '>=', $fecha)->get();
+            foreach ($data as $datum) {
+                @$resumen[$datum->tran_moneda]['total'] += $datum->tran_monto;
+                @$resumen[$datum->tran_moneda]['items'][] = $datum->tran_monto;
+            }
+
+            $status = [
+                "Registrada" => "0",
+                "Confirmada" => "1",
+                "Compliance" => "C",
+                "Ejecutada" => "A",
+                "Rechazada" => "X",
+                "En proceso" => "6",
+                "En revision" => "K",
+                "Pendiente por enviar" => "Q",
+                "Pendiente de aprobacion" => "8",
+                "Pendiente por autorizar" => "5",
+                "Pendiente por ejecutar" => "4",
+                "No Procesado" => "N",
+                "Autorizado" => "T",
+                "Lista para enviar " => "L",
+                "Pendiente por soporte" => "S",
+                "Débito en proceso " => "O",
+                "Debitado core" => "P",
+
+            ];
+
+
+            $data = users_transfers_status::where('user_id', $user->id)->where('activo', true)->get();
+            $data_status = [];
+            foreach ($data as $datum) {
+                foreach ($status as $label => $value)
+                    if ($value == $datum->status)
+                        $data_status[$label] = $value;
+            }
+
+            $countries = tbl_itt_pais::orderBy('zpa_snombre', 'asc')->get();
+
+            $pending = tbl_sol_transf::whereIn('tran_status', ['5', '4'])->get();
+            $pending = count($pending);
+            Utils::MakeLog('TransferenciasManuales', 'Ingreso al index', 'El usuario ingreso al index ');
+            return view('mods.transferenciasManuales.index', compact('title', 'description', 'privileges', 'resumen', 'data_status', 'countries', 'pending'));
+
+        }catch (\Exception $e) {
+            Utils::MakeLog('TransferenciasManuales', 'Error formInternal', 'Error en index:' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+            die('Ha ocurrido un error');
+        }
+
+    }
+
+
+    public function formInternal()
+    {
+        try {
+            $user = Auth::user();
+            $title='Transferencias Internas';
+            $route=route('transferManual.saveInternal');
+            $requestDate = \Carbon\Carbon::now();
+            Utils::MakeLog('TransferenciasManuales', 'Form Internal', 'El usuario ingreso en el formulario de transferencias manuales internas' , $user->id);
+            return view('mods.transferenciasManuales.formInternal', compact('title', 'route','requestDate'));
+        }catch (\Exception $e) {
+            Utils::MakeLog('TransferenciasManuales', 'Error formInternal', 'Error en formulario de trx internas :' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+            return response()->json($e->getMessage());
+        }
+    }
+
+    public function saveInternal(Request $request)
+    {
+        try {
+            $u=Auth::user();
+            $user = Persona::where('CPERSONA', $request->cliente)->where('FHASTA', Utils::FNCFHASTA())->first();
+            $from = Cuentas::where('CPERSONA_CLIENTE', $user->cpersona)
+                ->where('CCUENTA',$request->cuentas)
+                ->where('FHASTA', Utils::FNCFHASTA())
+                ->first();
+            if ($request->benef == 'new') {
+
+                try {
+
+                    $carteraCliente = adm_carteras::where('car_cb_cliente', $user->acceso_cod_cli)->first();
+
+                    $carteraCliente = adm_carteras::where('car_cb_cliente', $user->acceso_cod_cli)
+                        ->where('car_cb_cuenta', $user->acceso_cta)
+                        ->first();
+
+                    $to = new tbl_benef_transf();
+                    $to->benef_cod_cli = $carteraCliente->car_icliente;
+                    $to->benef_fch_reg = \Carbon\Carbon::now()->format('Y-m-d H:i:s');//Nombre del beneficiario
+                    $to->benef_benef_nomb = $request->benef_benef_nomb;
+                    $to->benef_benef_dir = $request->benef_benef_dir;
+                    $to->benef_benef_mail = $request->benef_benef_mail;
+                    $to->benef_benef_rif = "";
+                    $to->benef_benef_cta = $request->benef_benef_cta;//Informacion del banco beneficiario
+                    $to->benef_bco1_nomb = "COMPASS BANK & TRUST CORPORATION"                    $to->benef_bco1_dir = "4 CASTLE STREET, FIRST FLOOR, ROSEAU, COMMONWEALTH OF DOMINICA";
+                    $to->benef_bco1_pais = "DOMI";
+                    $to->benef_bco1_ciudad = "ROSEAU";
+                    $to->benef_bco1_zipcode = "00109-8000";
+                    $to->benef_bco1_cta = $request->benef_benef_cta;
+                    $to->save();
+
+                    $to->save();
+                } catch (\Exception $e) {
+                    Utils::MakeLog('TransferenciasManuales', 'Error saveInternal', 'Error en al crear beneficiario :' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+                }
+
+            } else {
+                $to = tbl_benef_transf::where('benef_cod', $request->benef)->first();
+            }
+            $portafolio = adm_carteras::where('car_cb_cuenta', $from->ccuenta)->first();
+            $item = new tbl_sol_transf();
+
+            $item->tran_cod_cli = $portafolio->car_icliente;
+            $item->tran_monto = $request->amount;
+dd('hola');
+            $item->tran_fch_reg = \Carbon\Carbon::createFromFormat('Y-m-d', $request->rDate)->format('Y-m-d H:i:s');
+            $item->tran_fch_sol = Carbon::createFromFormat('Y-m-d', $request->rDate)->format('Y-m-d H:i:s');
+            $item->tran_fch_valor = Carbon::createFromFormat('Y-m-d', $request->vDate)->format('Y-m-d H:i:s');;
+dd('hola');
+
+            $item->tran_benef_nomb = $to->benef_benef_nomb;
+            $item->tran_benef_cta = $to->benef_benef_cta;
+            $item->tran_benef_dir = $to->benef_benef_dir;
+            $item->tran_benef_dpago = $request->memo;
+            $item->tran_benef_rep = '';
+dd('hola');
+            $item->tran_benef_rif = $to->benef_benef_rif;
+            $item->tran_benef_id = $to->benef_cod;
+            $item->tran_benef_relacion = "";
+            $item->tran_benef_otros = "";
+            $item->tran_benef_accionista = "";
+            $item->tran_benef_mail = $to->benef_benef_mail;
+            $item->tran_bco1_nomb = "COMPASS BANK & TRUST CORPORATION";
+            $item->tran_bco1_dir = "4 CASTLE STREET, FIRST FLOOR, ROSEAU, COMMONWEALTH OF DOMINICA";
+            $item->tran_bco1_aba = $to->benef_bco1_aba;
+            $item->tran_bco1_cta = $to->benef_bco1_cta;
+            $item->tran_bco1_swift = $to->benef_bco1_swift;
+            $item->tran_bco1_ciudad = "ROSEAU";
+            $item->tran_bco1_pais = "DOMI";
+            $item->tran_bco1_zipcode = "00109-8000";
+            $item->tran_bco2_nomb = $to->benef_bco2_nomb;
+            $item->tran_bco2_dir = $to->benef_bco2_dir;
+            $item->tran_bco2_aba = $to->benef_bco2_aba;
+            $item->tran_bco2_swift = $to->benef_bco2_swift;
+            $item->tran_bco2_ciudad = $to->benef_bco2_ciudad;
+            $item->tran_bco2_pais = $to->benef_bco2_pais;
+            $item->tran_bco2_zipcode = $to->benef_bco2_zipcode;
+dd('hola');
+            $item->tran_ccuenta = $portafolio->car_cb_cuenta;
+            $item->tran_elim_sta = "0";
+            $item->tran_elim_fch = null;
+            $item->tran_elim_user = null;
+            $item->tran_elim_mot = null;
+            $item->tran_status = "6";
+            $item->tran_obs = "";
+            $item->tran_swift = null;
+            $item->tran_bco1_iban = $to->benef_bco1_iban;
+            $item->tran_cod_user = $user->acceso_login;
+            $item->tran_cli_portaf = $portafolio->car_inumero;
+            $item->tran_proposito = "5";
+            $item->tran_prop_otros = $request->memo;
+            $item->tran_prop_wire = "";
+            $item->tran_remitente = "";
+            $item->tran_benef_diff = "";
+            $item->tran_tipo_transf = "I";
+            $item->tran_benef_ffurther = "";
+            $item->tran_autorizada = "0";
+            $item->tran_anulada_motivo = "";
+            $item->tran_moneda = $from->cmoneda;
+            $item->tran_reg_quien = "C"; //Cliente
+            $item->tran_tipo_pago = "0";
+            $item->tran_hora_sol = Carbon::now()->format("h:i:s A");
+            $item->save();
+
+dd($item);
+
+            //Enviar al core la transaccion
+//            if ($user->acceso_tipo_usuario == 1) {
+//                $cuenta= bloqueo_cuenta::where('cuenta',$item->tran_ccuenta)->first();
+//                $cuenta2= bloqueo_cuenta::where('cuenta',$item->tran_benef_cta)->first();
+//
+//                if(!isset($cuenta) || isset($cuenta) && $cuenta->bloqueo == 0){
+//                    try {
+//                        if(!isset($cuenta2) || isset($cuenta2) && $cuenta2->bloqueo == 0){
+//                            $response  =  \App\Extentions\UCIRest::interfransf($item->tran_ccuenta,$item->tran_benef_cta, $item->tran_benef_dpago, number_format($item->tran_monto, 2, '.', ''));
+//                            $response = json_decode($response);
+//                            $item->codigo_core = $response->response->codigo;
+//                            $item->save();
+//                        }else{
+//                            $response  =  \App\Extentions\UCIRest::requestInter($item->tran_ccuenta,$item->tran_benef_cta, $item->tran_benef_dpago, number_format($item->tran_monto, 2, '.', ''));
+//                            $response = json_decode($response);
+//                            $item->codigo_core = $response->response->codigo;
+//                            $item->save();
+//                        }
+//
+//                    } catch (\Exception $e) {
+//                        $item->tran_status = 'N';
+//                        $item->save();
+//                        Utils::MakeLog('TransferenciasManuales', 'Error envio core', 'Error en el envio de la trx al core:' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+//                    }
+//
+//                }else{
+//                    try {
+//                        $response  =  \App\Extentions\UCIRest::requestInter($item->tran_ccuenta,$item->tran_benef_cta, $item->tran_benef_dpago, number_format($item->tran_monto, 2, '.', ''));
+//                        $response = json_decode($response);
+//                        $item->codigo_core = $response->response->codigo;
+//                        $item->save();
+//
+//                    } catch (\Exception $e) {
+//                        $item->tran_status = 'N';
+//                        $item->save();
+//                        Utils::MakeLog('TransferenciasManuales', 'Error envio core', 'Error en el envio de la trx al core:' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), $u->id);
+//
+//                    }
+//                }
+//            }
+
+            Utils::aud_transf($u,$item);
+            Utils::MakeLog('TransferenciasManuales', 'Save Internal', 'Se envio correctamente la transaccion con id: '.$item->id, $u->id);
+            return response()->json(['ok' => true, 'id' => sprintf("CBPSD%04s", $item->tran_cod)]);
+
+        }catch (\Exception $e) {
+dd($e->getMessage());
+            Utils::MakeLog('TransferenciasManuales', 'Error save Internal', 'Error en guardado de trx internas :' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine() , null);
+            return response()->json($e->getMessage());
+        }
+    }
+
+    public function formExternal()
+    {
+        try {
+
+            $user = Auth::user();
+            $title='Transferencias Extenas';
+
+            Utils::MakeLog('TransferenciasManuales', 'Form External,', 'El usuario ingreso en el formulario de transferencias manuales externas' , $user->id);
+            return view('mods.transferenciasManuales.frmAutorizar', compact('title'));
+
+        }catch (\Exception $e) {
+            Utils::MakeLog('TransferenciasManuales', 'Error formExternal', 'Error en formulario de trx externas :' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+            return response()->json($e->getMessage());
+        }
+    }
+
+    public function saveExternal(Request $request)
+    {
+        try {
+
+        }catch (\Exception $e) {
+            Utils::MakeLog('TransferenciasManuales', 'Error guardar externas', 'Error en guardado de trx externas :' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+            return response()->json($e->getMessage());
+        }
+    }
+
+    public function formBancamiga()
+    {
+        try {
+            $user = Auth::user();
+            $title='Transferencias Bancamiga';
+
+            Utils::MakeLog('TransferenciasManuales', 'Form Bancamiga', 'El usuario ingreso en el formulario de transferencias manuales Bancamiga' , $user->id);
+            return view('mods.transferenciasManuales.frmAutorizar',compact('title'));
+
+        }catch (\Exception $e) {
+            Utils::MakeLog('TransferenciasManuales', 'Error formBancamiga', 'Error en formulario de trx bancamiga :' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+            return response()->json($e->getMessage());
+        }
+    }
+
+    public function saveBancamiga(Request $request)
+    {
+        try {
+
+        }catch (\Exception $e) {
+            Utils::MakeLog('TransferenciasManuales', 'Error guardar bancamiga', 'Error en guardado de trx bancamiga :' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+            return response()->json($e->getMessage());
+        }
+    }
+
+    public function adressBook($id){
+        try {
+
+            $u = Persona::where('CPERSONA', $id)->where('FHASTA', Utils::FNCFHASTA())->first();
+            if (!isset($u)) {
+                throw new \Exception('No se encontro al usuario solicitado');
+            }
+
+            $cuentas = Cuentas::where('CPERSONA_CLIENTE', $u->cpersona)
+                ->where('CESTATUSCUENTA', '002')
+                ->where('CCUENTA', 'like','4%')
+                ->where('FHASTA', Utils::FNCFHASTA())
+                ->get();
+
+            $user = Clientesacceso::where('acceso_cod_cli',$u->cpersona)->first();
+
+            $carteraCliente = adm_carteras::where('car_cb_cliente', $user->acceso_cod_cli)
+                ->where('car_cb_cuenta', $user->acceso_cta)
+                ->first();
+
+
+            $addressList = tbl_benef_transf::where('benef_cod_cli', $carteraCliente->car_icliente)
+//                ->where("benef_benef_cta", "LIKE", "0172%")
+                ->get();
+
+            $info = [
+                'persona' => $u,
+                'benef' => $addressList,
+                'cuentas' => $cuentas,
+            ];
+
+            return response()->json(["ok" => true, 'information' => $info]);
+
+        }catch (\Exception $e) {
+            Utils::MakeLog('TransferenciasManuales', 'Error adressbook', 'Error en consulta de adressbook :' . $e->getMessage() . ' | file: ' . $e->getFile() . ' | line: ' . $e->getLine(), null);
+            return response()->json($e->getMessage());
+        }
+    }
+
+
+
+
+}

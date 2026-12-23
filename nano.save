@@ -1,0 +1,74 @@
+USER PID %CPU %MEM VSZ RSS TTY STAT START TIME COMMAND root 1 0.0 0.2 171720 10148 ?  Ss oct07 3:25 /sbin/init maybe-ubiquity root 2 0.0 0.0 0 0 ?  S oct07 0:01 [kthreadd] root 3 0.0 0.0 0 0 ?  I< 
+oct07 0:00 [rcu_gp] root 4 0.0 0.0 0 0 ?  I< oct07 0:00 [rcu_par_gp] root 6 0.0 0.0 0 0 ?  I< oct07 0:00 [kworker/0:0H-kblockd] root 8 0.0 0.0 0 0 ?  I< oct07 0:00 [mm_percpu_wq] root 9 0.0 0.0 0 0 
+?  S oct07 0:45 [ksoftirqd/0] root 10 0.0 0.0 0 0 ?  I oct07 14:33 [rcu_sched] root 11 0.0 0.0 0 0 ?  S oct07 0:22 [migration/0] root 12 0.0 0.0 0 0 ?  S oct07 0:00 [idle_inject/0] root 14 0.0 0.0 0 
+0 ?  S oct07 0:00 [cpuhp/0] root 15 0.0 0.0 0 0 ?  S oct07 0:00 [cpuhp/1] root 16 0.0 0.0 0 0 ?  S oct07 0:00 [idle_inject/1] root 17 0.0 0.0 0 0 ?  S oct07 0:22 [migration/1] root 18 0.0 0.0 0 0 ?  
+S oct07 0:36 [ksoftirqd/1] root 20 0.0 0.0 0 0 ?  I< oct07 0:00 [kworker/1:0H-kblockd] root 21 0.0 0.0 0 0 ?  S oct07 0:00 [cpuhp/2] root 22 0.0 0.0 0 0 ?  S oct07 0:00 [idle_inject/2] root 23 0.0 
+0.0 0 0 ?  S oct07 0:22 [migration/2] root 24 0.0 0.0 0 0 ?  S oct07 0:28 [ksoftirqd/2] root 26 0.0 0.0 0 0 ?  I< oct07 0:00 [kworker/2:0H-kblockd] root 27 0.0 0.0 0 0 ?  S oct07 0:00 [cpuhp/3] root 
+28 0.0 0.0 0 0 ?  S oct07 0:00 [idle_inject/3] root 29 0.0 0.0 0 0 ?  S oct07 0:22 [migration/3] root 30 0.0 0.0 0 0 ?  S oct07 0:29 [ksoftirqd/3] root 32 0.0 0.0 0 0 ?  I< oct07 0:00 
+[kworker/3:0H-kblockd] root 33 0.0 0.0 0 0 ?  S oct07 0:00 [kdevtmpfs] root 34 0.0 0.0 0 0 ?  I< oct07 0:00 [netns] root 35 0.0 0.0 0 0 ?  S oct07 0:00 [rcu_tasks_kthre] root 36 0.0 0.0 0 0 ?  S 
+oct07 0:00 [kauditd] root 40 0.0 0.0 0 0 ?  S oct07 0:02 [khungtaskd] root 41 0.0 0.0 0 0 ?  S oct07 0:00 [oom_reaper] root 42 0.0 0.0 0 0 ?  I< oct07 0:00 [writeback] root 43 0.0 0.0 0 0 ?  S oct07 
+0:00 [kcompactd0] root 44 0.0 0.0 0 0 ?  SN oct07 0:00 [ksmd] root 45 0.0 0.0 0 0 ?  SN oct07 0:00 [khugepaged] root 91 0.0 0.0 0 0 ?  I< oct07 0:00 [kintegrityd] root 92 0.0 0.0 0 0 ?  I< oct07 
+0:00 [kblockd] root 93 0.0 0.0 0 0 ?  I< oct07 0:00 [blkcg_punt_bio] root 94 0.0 0.0 0 0 ?  I< oct07 0:00 [tpm_dev_wq] root 95 0.0 0.0 0 0 ?  I< oct07 0:00 [ata_sff] root 96 0.0 0.0 0 0 ?  I< oct07 
+0:00 [md] root 97 0.0 0.0 0 0 ?  I< oct07 0:00 [edac-poller] root 98 0.0 0.0 0 0 ?  I< oct07 0:00 [devfreq_wq] root 99 0.0 0.0 0 0 ?  S oct07 0:00 [watchdogd] root 104 0.0 0.0 0 0 ?  S oct07 1:51 
+[kswapd0] root 105 0.0 0.0 0 0 ?  S oct07 0:00 [ecryptfs-kthrea] root 107 0.0 0.0 0 0 ?  I< oct07 0:00 [kthrotld] root 108 0.0 0.0 0 0 ?  I< oct07 0:00 [acpi_thermal_pm] root 109 0.0 0.0 0 0 ?  S 
+oct07 0:00 [scsi_eh_0] root 110 0.0 0.0 0 0 ?  I< oct07 0:00 [scsi_tmf_0] root 111 0.0 0.0 0 0 ?  S oct07 0:01 [scsi_eh_1] root 112 0.0 0.0 0 0 ?  I< oct07 0:00 [scsi_tmf_1] root 114 0.0 0.0 0 0 ?  
+I< oct07 0:00 [vfio-irqfd-clea] root 116 0.0 0.0 0 0 ?  I< oct07 0:12 [kworker/3:1H-kblockd] root 118 0.0 0.0 0 0 ?  I< oct07 0:00 [ipv6_addrconf] root 127 0.0 0.0 0 0 ?  I< oct07 0:00 [kstrp] root 
+130 0.0 0.0 0 0 ?  I< oct07 0:00 [kworker/u257:0] root 143 0.0 0.0 0 0 ?  I< oct07 0:00 [charger_manager] root 192 0.0 0.0 0 0 ?  I< oct07 0:00 [hv_vmbus_con] root 203 0.0 0.0 0 0 ?  I< oct07 0:00 
+[hv_pri_chan] root 204 0.0 0.0 0 0 ?  I< oct07 0:00 [hv_sub_chan] root 211 0.0 0.0 0 0 ?  I< oct07 0:00 [cryptd] root 212 0.0 0.0 0 0 ?  S oct07 0:00 [scsi_eh_3] root 213 0.0 0.0 0 0 ?  S oct07 0:00 
+[scsi_eh_2] root 214 0.0 0.0 0 0 ?  I< oct07 0:00 [scsi_tmf_2] root 215 0.0 0.0 0 0 ?  I< oct07 0:00 [scsi_tmf_3] root 239 0.0 0.0 0 0 ?  I< oct07 0:16 [kworker/1:1H-kblockd] root 278 0.0 0.0 0 0 ?  
+I< oct07 0:00 [raid5wq] root 304 0.0 0.0 0 0 ?  I< oct07 0:53 [kworker/0:1H-kblockd] root 330 0.0 0.0 0 0 ?  I< oct07 0:18 [kworker/2:1H-kblockd] root 331 0.0 0.0 0 0 ?  S oct07 0:26 [jbd2/sda4-8] 
+root 332 0.0 0.0 0 0 ?  I< oct07 0:00 [ext4-rsv-conver] root 402 0.0 1.7 191684 68528 ?  S<s oct07 3:27 /lib/systemd/systemd-journald root 428 0.0 0.0 0 0 ?  I< oct07 0:00 [ipmi-msghandler] root 438 
+0.0 0.0 23092 3908 ?  Ss oct07 0:53 /lib/systemd/systemd-udevd root 504 0.0 0.0 0 0 ?  S oct07 1:37 [hv_balloon] root 508 0.0 0.0 0 0 ?  I< oct07 0:00 [nfit] root 656 0.0 0.0 0 0 ?  I< oct07 0:00 
+[kaluad] root 657 0.0 0.0 0 0 ?  I< oct07 0:00 [kmpath_rdacd] root 658 0.0 0.0 0 0 ?  I< oct07 0:00 [kmpathd] root 659 0.0 0.0 0 0 ?  I< oct07 0:00 [kmpath_handlerd] root 660 0.0 0.4 280224 18024 ?  
+SLsl oct07 6:04 /sbin/multipathd -d -s root 680 0.0 0.0 0 0 ?  S oct07 0:30 [jbd2/sda6-8] root 681 0.0 0.0 0 0 ?  I< oct07 0:00 [ext4-rsv-conver] root 686 0.0 0.0 0 0 ?  S oct07 3:21 [jbd2/sda7-8] 
+root 687 0.0 0.0 0 0 ?  I< oct07 0:00 [ext4-rsv-conver] root 700 0.0 0.0 0 0 ?  S oct07 0:00 [jbd2/sda5-8] root 701 0.0 0.0 0 0 ?  I< oct07 0:00 [ext4-rsv-conver] root 702 0.0 0.0 0 0 ?  S oct07 
+0:00 [jbd2/sda2-8] root 703 0.0 0.0 0 0 ?  I< oct07 0:00 [ext4-rsv-conver] root 706 0.0 0.0 0 0 ?  S< oct07 0:06 [loop0] root 708 0.0 0.0 0 0 ?  S< oct07 0:07 [loop2] root 710 0.0 0.0 0 0 ?  S< 
+oct07 0:01 [loop3] root 711 0.0 0.0 0 0 ?  S< oct07 0:02 [loop4] root 712 0.0 0.0 0 0 ?  S< oct07 0:02 [loop5] systemd+ 766 0.0 0.1 90904 4392 ?  Ssl oct07 0:06 /lib/systemd/systemd-timesyncd 
+systemd+ 793 0.0 0.1 19092 4900 ?  Ss oct07 0:52 /lib/systemd/systemd-networkd systemd+ 806 0.0 0.2 26424 8284 ?  Ss oct07 5:48 /lib/systemd/systemd-resolved root 817 0.0 0.1 236656 5688 ?  Ssl 
+oct07 1:18 /usr/lib/accountsservice/accounts-daemon root 822 0.0 0.0 6840 2860 ?  Ss oct07 0:27 /usr/sbin/cron -f message+ 823 0.0 0.1 7728 4424 ?  Ss oct07 0:10 /usr/bin/dbus-daemon --system 
+--address=systemd: --nofork --nopidfile --systemd-activation --syslog-only root 838 0.0 0.0 81828 3204 ?  Ssl oct07 3:07 /usr/sbin/irqbalance --foreground root 840 0.0 0.1 29852 5532 ?  Ss oct07 
+0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers root 842 0.0 0.1 232756 4452 ?  Ssl oct07 0:00 /usr/lib/policykit-1/polkitd --no-debug syslog 843 0.0 0.1 224492 4044 ?  Ssl 
+oct07 0:28 /usr/sbin/rsyslogd -n -iNONE root 851 0.0 0.5 2076960 22432 ?  Ssl oct07 4:24 /usr/lib/snapd/snapd root 873 0.0 0.1 17532 5920 ?  Ss oct07 0:08 /lib/systemd/systemd-logind root 878 0.0 
+0.1 393400 7276 ?  Ssl oct07 0:03 /usr/lib/udisks2/udisksd daemon 879 0.0 0.0 3820 2268 ?  Ss oct07 0:00 /usr/sbin/atd -f root 933 0.0 0.0 26032 3664 ?  Ss oct07 0:00 /opt/eset/efs/sbin/startd root 
+941 0.0 0.1 107948 6308 ?  Ssl oct07 0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal root 947 0.0 0.1 241404 4296 ?  Ssl oct07 0:00 
+/usr/sbin/ModemManager root 972 0.0 0.1 12212 5712 ?  Ss oct07 0:00 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups root 1013 0.0 0.8 306132 34076 ?  Ss oct07 2:38 /usr/sbin/apache2 -k start 
+eset-ef+ 1024 0.0 0.1 27436 5236 ?  S oct07 0:08 /opt/eset/efs/lib/logd eset-ef+ 1025 0.0 0.0 180196 3284 ?  Sl oct07 0:09 /opt/eset/efs/lib/updated root 1026 0.0 0.1 26672 4972 ?  S oct07 8:55 
+/opt/eset/efs/lib/sysinfod root 1027 0.0 0.0 25232 3228 ?  S oct07 0:00 /opt/eset/efs/lib/schedd eset-ef+ 1028 0.0 0.0 106676 1404 ?  Sl oct07 0:02 /opt/eset/efs/lib/licensed eset-ef+ 1029 0.0 0.1 
+327812 5008 ?  Sl oct07 3:11 /opt/eset/efs/lib/confd eset-ef+ 1030 0.0 0.0 25336 2968 ?  S oct07 0:00 /opt/eset/efs/lib/econnd eset-ef+ 1078 0.9 4.1 1714932 164032 ?  Sl oct07 448:22 
+/opt/eset/efs/lib/scand root 1079 0.1 0.1 321216 5220 ?  S<l oct07 82:04 /opt/eset/efs/lib/oaeventd eset-ef+ 1084 0.2 0.4 1471724 19356 ?  Sl oct07 117:27 /opt/eset/efs/lib/wapd eset-ef+ 1085 0.0 
+0.0 25204 3364 ?  S oct07 0:05 /opt/eset/efs/lib/watchd root 1315 0.0 0.1 25624 4916 ?  S oct07 0:00 /opt/eset/efs/lib/execd root 2255 0.0 0.1 25208 4192 ?  S oct07 0:01 /opt/eset/efs/lib/utild root 
+27239 0.0 0.0 0 0 ?  Z nov03 0:00 [ps] <defunct> root 27241 0.0 0.0 0 0 ?  Z nov03 0:00 [ps] <defunct> root 27243 0.0 0.0 0 0 ?  Z nov03 0:00 [ps] <defunct> root 1001134 0.0 0.0 5828 1716 tty1 Ss+ 
+oct18 0:00 /sbin/agetty -o -p -- \u --noclear tty1 linux root 1017764 0.0 0.0 6580 2296 ?  Ss oct18 0:00 /usr/bin/sg tm_xes -c /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run root 1017765 0.0 
+0.0 2608 464 ?  S oct18 0:00 sh -c /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run root 1017766 0.4 0.8 1301476 32656 ?  Sl oct18 138:54 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run 
+root 1018974 0.0 0.0 63508 3476 ?  S oct18 0:00 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext root 1024587 0.0 0.0 69652 1924 ?  S oct18 0:00 
+/opt/TrendMicro/vls_agent/vls_agent -w /var/opt/TrendMicro/vls_agent -b -i -e /opt/TrendMicro/vls_agent/ext root 1024589 1.5 3.4 1958660 139028 ?  Sl oct18 504:58 /opt/TrendMicro/vls_agent/vls_agent 
+-w /var/opt/TrendMicro/vls_agent -b -i -e /opt/TrendMicro/vls_agent/ext root 1024881 0.0 0.0 31440 3100 ?  S oct18 0:00 /opt/TrendMicro/vls_agent/vls_am -g ../diag -v 5 -d 
+/var/opt/TrendMicro/vls_agent/am -P 1 -R root 1024896 0.2 0.7 3163496 29640 ?  Sl oct18 94:58 /opt/TrendMicro/vls_agent/vls_am -g ../diag -v 5 -d /var/opt/TrendMicro/vls_agent/am -P 1 -R root 
+1025598 0.0 0.0 2488 444 ?  S oct18 0:00 bpfilter_umh www-data 1051564 0.1 1.5 446544 62504 ?  S 00:00 1:26 /usr/sbin/apache2 -k start www-data 1051565 0.1 1.5 446264 61452 ?  S 00:00 1:25 
+/usr/sbin/apache2 -k start www-data 1051566 0.1 1.5 445760 60884 ?  S 00:00 1:25 /usr/sbin/apache2 -k start www-data 1051567 0.1 1.5 446280 61308 ?  S 00:00 1:24 /usr/sbin/apache2 -k start www-data 
+1051568 0.1 1.5 446244 62880 ?  S 00:00 1:24 /usr/sbin/apache2 -k start www-data 1051614 0.1 1.6 446088 64144 ?  S 00:01 1:25 /usr/sbin/apache2 -k start www-data 1119675 0.1 1.5 445912 61540 ?  S 
+08:53 0:43 /usr/sbin/apache2 -k start root 1153131 7.9 14.3 4647576 570096 ?  Sl oct18 2535:25 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext root 1153784 0.0 0.0 2608 528 ?  
+S oct18 0:00 /bin/sh -c "/opt/ds_agent/netagent/tm_netagent" --metrics-file "/var/opt/ds_agent/netagent/metrics.json" --log-folder "/var/opt/ds_agent/netagent/logs" --ptn-folder 
+"/opt/ds_agent/netagent/pattern" --jat-folder "/opt/ds_agent/netagent/java/jattach" --jex-folder "/var/opt/ds_agent/netagentjava" --log-console=false --log-level 1 --tmCfg 
+WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd root 1153785 0.0 0.0 1349144 728 ?  Sl oct18 2:10 
+/opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder 
+/opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg 
+WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd root 1153796 0.1 0.5 1352256 22884 ?  Sl oct18 32:14 
+/opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder 
+/opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg 
+WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd root 1153862 0.0 0.0 31440 2940 ?  S oct18 0:00 /opt/ds_agent/ds_am -g ../diag -v 
+5 -d /var/opt/ds_agent/am -P 1 -R root 1153877 2.4 2.3 3446784 94024 ?  Sl oct18 780:29 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R root 1154188 0.0 0.1 2018476 5792 ?  Sl 
+oct18 11:04 /opt/ds_agent/dsa-connect main root 1154197 0.0 0.4 2093496 16812 ?  Sl oct18 3:35 /opt/ds_agent/dsa-connect hub root 1178680 0.0 0.0 0 0 ?  I 16:33 0:03 [kworker/1:0-rcu_gp] root 
+1194824 0.0 0.0 0 0 ?  I 18:39 0:01 [kworker/3:0-events] root 1194872 0.0 0.0 0 0 ?  I 18:39 0:01 [kworker/0:1-cgroup_destroy] root 1199987 0.0 0.0 0 0 ?  I 19:16 0:00 [kworker/2:3-cgroup_destroy] 
+www-data 1200381 0.0 1.7 446460 67960 ?  S 19:20 0:03 /usr/sbin/apache2 -k start www-data 1200383 0.0 1.6 446376 65300 ?  S 19:20 0:02 /usr/sbin/apache2 -k start www-data 1200419 0.0 1.5 445736 
+63448 ?  S 19:20 0:02 /usr/sbin/apache2 -k start root 1202481 0.0 0.2 13964 9156 ?  Ss 19:37 0:00 sshd: smartnet [priv] root 1202491 0.0 0.2 13960 8972 ?  Ss 19:37 0:00 sshd: smartnet [priv] 
+smartnet 1202502 0.0 0.2 19300 9856 ?  Ss 19:37 0:00 /lib/systemd/systemd --user smartnet 1202510 0.0 0.0 172936 3764 ?  S 19:37 0:00 (sd-pam) smartnet 1202668 0.0 0.1 14092 5272 ?  S 19:37 0:00 
+sshd: smartnet@notty smartnet 1202669 0.0 0.1 14096 6284 ?  S 19:37 0:00 sshd: smartnet@pts/0 smartnet 1202670 0.0 0.1 5888 4172 ?  Ss 19:37 0:00 /usr/lib/openssh/sftp-server smartnet 1202671 0.0 
+0.1 8280 5044 pts/0 Ss 19:37 0:00 -bash root 1202682 0.0 0.1 9600 4764 pts/0 S 19:37 0:00 sudo -i root 1202684 0.0 0.1 8528 5368 pts/0 S 19:37 0:00 -bash root 1203096 0.0 0.0 0 0 ?  I 19:39 0:00 
+[kworker/1:1-bmhook_wq] root 1203149 0.0 0.0 0 0 ?  I 19:39 0:01 [kworker/2:0-events] root 1206907 0.0 0.0 0 0 ?  I 20:09 0:00 [kworker/3:2-bmhook_wq] root 1208284 0.0 0.0 0 0 ?  I 20:19 0:00 
+[kworker/u256:2-events_power_efficient] root 1208562 0.0 0.0 0 0 ?  I 20:22 0:00 [kworker/0:0-bmhook_wq] root 1209471 0.0 0.0 0 0 ?  I 20:27 0:00 [kworker/u256:3-events_unbound] root 1209871 0.0 0.0 
+0 0 ?  I 20:30 0:00 [kworker/3:1] root 1209875 0.0 0.0 0 0 ?  I 20:30 0:00 [kworker/0:2] root 1210137 0.0 0.0 0 0 ?  I 20:32 0:00 [kworker/u256:0-events_unbound] root 1210325 0.0 0.0 8380 3320 ?  S 
+20:35 0:00 /usr/sbin/CRON -f root 1210326 0.0 0.0 2608 592 ?  Ss 20:35 0:00 /bin/sh -c cd /var/www/canales && php artisan schedule:run >> /dev/null 2>&1 root 1210327 0.0 1.7 322812 67784 ?  S 20:35 
+0:00 php artisan schedule:run root 1210334 0.0 0.0 8888 3372 pts/0 R+ 20:35 0:00 ps aux root 1210335 0.0 0.1 7912 4788 pts/0 R+ 20:35 0:00 nano root 1210336 0.0 0.0 2608 596 ?  S 20:35 0:00 sh -c 
+'/usr/bin/php7.4' 'artisan' bancamiga:transfer > '/dev/null' 2>&1 root 1210337 0.0 0.4 147168 19844 ?  R 20:35 0:00 /usr/bin/php7.4 artisan bancamiga:transfer root 3358443 0.0 0.0 0 0 ?  S< oct30 
+0:01 [loop6] root 4036879 0.0 0.0 0 0 ?  Z nov02 0:00 [ps] <defunct> root 4036881 0.0 0.0 0 0 ?  Z nov02 0:00 [ps] <defunct> root 4036883 0.0 0.0 0 0 ?  Z nov02 0:00 [ps] <defunct>
